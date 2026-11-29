@@ -2,7 +2,7 @@
 const DATA = window.C2M_DATA;
 // Display preference only: preserve the original experimental records and export.
 const visibleTake = item => item?.state === 'finished' && !item.exception_type && !!item.media;
-const VISIBLE_PAIRS = (DATA?.pairs || []).filter(p => Object.values(p.settings).some(visibleTake));
+const VISIBLE_PAIRS = DATA?.pairs || [];
 const METRICS = [
   ['coherence', '连贯性'], ['musicality', '音乐性'], ['memorability', '记忆点'],
   ['structure_clarity', '结构清晰度'], ['vocal_naturalness', '人声自然度'],
@@ -59,6 +59,24 @@ function waveform(media) {
     svg.append(rect);
   });
   box.append(svg); return box;
+}
+function missingTake(item) {
+  const box = el('div', `take missing-take ${item.setting === 'neural-v1' ? 'raw' : 'neural'}`);
+  box.dataset.variant = item.variant;
+  const pending = item.state !== 'finished';
+  const timeout = item.exception_type === 'AgentTimeoutError';
+  const title = pending ? '等待提交歌曲' : item.media ? '作品未展示' : '未提交歌曲';
+  box.setAttribute('aria-label', `${item.setting === 'neural-v1' ? 'V1' : 'V2'}：${title}`);
+  const top = el('div', 'take-top');
+  top.append(el('span', 'take-label', item.setting === 'neural-v1' ? 'NEURAL-TOOL V1' : 'NEURAL-TOOL V2'),
+    el('span', `state ${item.exception_type ? 'bad' : ''}`, timeout ? '超时' : item.exception_type ? '异常结束' : pending ? '进行中' : '无提交'));
+  const button = el('button', 'placeholder', '无可播放音频'); button.disabled = true;
+  box.append(top, el('div', 'wave empty', title), button,
+    el('div', 'facts', `Agent ${duration(item.agent_seconds)}`));
+  const reason = timeout ? `达到 ${DATA.agent_timeout_seconds / 3600} 小时时间上限，${item.media ? '异常结束的作品不展示。' : '未提交最终歌曲。'}` :
+    item.exception_type ? '任务异常结束，作品不展示。' : pending ? '任务尚未交付最终歌曲。' : '本次未提交可播放的最终歌曲。';
+  box.append(el('p', 'score-note reference-flag', reason), el('p', 'score-note', '缺失评分显示“—”，不计为音质 0 分。'));
+  return box;
 }
 function take(item, pair) {
   const box = el('div', `take ${item.setting === 'neural-v1' ? 'raw' : 'neural'}`); box.dataset.variant = item.variant;
@@ -140,14 +158,6 @@ function scores(pair) {
     body.append(supplementary);
   }
   table.append(body);
-  // Remove hidden setting columns and the paired delta when only one song remains.
-  if (!visibleTake(pair.settings['neural-v1']) || !visibleTake(pair.settings['neural-v2'])) {
-    for (const row of table.querySelectorAll('tr')) {
-      row.children[3].remove();
-      if (!visibleTake(pair.settings['neural-v2'])) row.children[2].remove();
-      if (!visibleTake(pair.settings['neural-v1'])) row.children[1].remove();
-    }
-  }
   box.append(table);
   const issues = [raw, neural].filter(x => x.lyric_reference?.reference_status === 'needs_review' || x.lyric_reference?.status === 'error');
   if (issues.length) box.append(el('p', 'score-note reference-flag', `${issues.map(x => x.setting === 'neural-v1' ? 'V1' : 'V2').join(' / ')}：歌词参考需核对，主 CER/WER 暂不作为有效分数。`));
@@ -162,9 +172,10 @@ function renderPairs() {
     const title = el('div', 'pair-title'); title.append(el('h3', '', pair.title), el('div', 'pair-code', pair.id)); header.append(title);
     const tags = el('div', 'tags'); tags.append(el('span', 'tag', pair.genre), el('span', 'tag', pair.language === 'zh' ? '中文 · ZH' : '英文 · EN')); header.append(tags);
     const body = el('div', 'pair-body');
-    const takes = Object.values(pair.settings).filter(visibleTake);
-    takes.forEach(item => body.append(take(item, pair)));
-    if (takes.length === 1) body.style.gridTemplateColumns = '1fr';
+    for (const setting of ['neural-v1', 'neural-v2']) {
+      const item = pair.settings[setting];
+      body.append(visibleTake(item) ? take(item, pair) : missingTake(item));
+    }
     card.append(header, body, scores(pair)); document.querySelector('#pairs').append(card);
   });
   document.querySelector('#visible-count').textContent = `${VISIBLE_PAIRS.length} / 10`;

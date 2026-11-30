@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一首歌的文件地图 · Code2Music</title>
+<meta name="description" content="从 WAV、分轨、歌词时间轴到素材与重建源码，理解 Code2Music 歌曲交付协议及其与真实音乐制作的区别。">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><a class="brand" href="../"><span aria-hidden="true">♫</span> Code2Music <small>FIELD GUIDE / 01</small></a><nav aria-label="主要导航"><a href="#files">文件地图</a><a href="#signal">音频是什么</a><a href="#compare">现实制作对照</a><a href="../neural-tool-v2/" class="listen">去试听 ↗</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="eyebrow">SONG ANATOMY · 歌曲数据指南</p><h1>一首歌的<br><em>文件地图。</em></h1><p class="lead">从一段可以播放的声音，到一份可以检查、修改和重新生成的作品。看懂我们交付的每个文件，也看懂它与真实音乐制作的距离。</p><div class="hero-links"><a href="#files" class="primary">打开一首歌的目录 <span>↓</span></a><span class="version">当前协议 · Neural-tool V2.1</span></div></div>
+<div class="song-diagram" aria-label="示意：原始素材与代码生成分轨，分轨混音生成歌曲，歌词和结构标注时间轴">
+<div class="diagram-head"><span class="dot"></span> SONG PACKAGE <span>60.000 s</span></div>
+<div class="diagram-input"><span>原始人声 / assets</span><b>+</b><span>创作代码 / source</span></div>
+<div class="wire">↓ <span>编排 · 效果 · 混音</span> ↓</div>
+<div class="wave-row voice"><span>VOCALS</span><svg class="wave" data-wave="voice" viewBox="0 0 400 58" role="img" aria-label="人声波形示意"></svg></div>
+<div class="wave-row backing"><span>BACKING</span><svg class="wave" data-wave="backing" viewBox="0 0 400 58" role="img" aria-label="伴奏波形示意"></svg></div>
+<div class="wave-row mix"><span>SONG.WAV</span><svg class="wave" data-wave="mix" viewBox="0 0 400 74" role="img" aria-label="混音波形示意"></svg></div>
+<div class="timeline" aria-label="示例结构：前奏4秒，主歌26秒，副歌26秒，尾奏4秒"><span class="intro">前</span><span class="verse">主歌 4–30 s</span><span class="chorus">副歌 30–56 s</span><span class="outro">尾</span></div>
+<p class="diagram-note">波形与 60 秒结构均为教学示意，不是实际歌曲或评分。</p>
+</div>
+</section>
+<div class="premise"><span class="number">01—04</span><p>我们定义的是<strong>基于标准 WAV 的评测交付协议</strong>：成品音频 + 音乐标注 + 原始素材 + 生成源码。听众播放一首歌只需成品；评测 Agent 还需要后面三部分。</p></div>
+<section id="files" class="section">
+<div class="section-heading"><div><p class="eyebrow">01 / OPEN THE FOLDER</p><h2>每个文件，回答一个问题。</h2></div><p>点击左侧文件，查看用途、数据示例和检查边界。</p></div>
+<div class="explorer"><div class="file-list"><div class="folder-label">▾ /workspace/output/</div><div id="file-buttons" role="group" aria-label="选择交付文件"></div><div class="folder-foot">必交：混音、两条分轨、歌词、结构、清单、调用记录与源码。<br>使用神经素材时才需要保存 assets。</div></div>
+<article class="file-detail" aria-live="polite"><div class="file-meta"><span id="file-category" class="badge"></span><span id="file-tag"></span></div><h3 id="file-title"></h3><p id="file-description" class="description"></p><div class="code-head"><span id="example-label">结构示例</span><button id="copy" type="button">复制示例</button></div><pre tabindex="0"><code id="file-code"></code></pre><p class="example-disclaimer" id="example-disclaimer"></p><div class="detail-bottom"><div><h4>它帮助我们检查</h4><p id="file-check"></p></div><div><h4>它还不能证明</h4><p id="file-limit"></p></div></div></article></div>
+<p class="small-note">示例用于解释字段，不是可直接交付的完整歌曲。哈希、request_id 等必须来自真实文件和服务回执；歌词示例仅展示两行。</p>
+</section>
+<section id="signal" class="section">
+<div class="section-heading"><div><p class="eyebrow">02 / SOUND AS DATA</p><h2>音频是数值。人声和伴奏也是。</h2></div></div>
+<div class="signal-columns"><div class="signal-text"><p>解码后的数字音频是一串按时间排列的采样值。双声道每个时刻有两个数，分别对应左、右声道。它们共同构成播放器可以还原的声音。</p><div class="samples"><span>t₀</span><span>t₁</span><span>t₂</span><b>L</b><code>0.12</code><code>0.18</code><code>0.09</code><b>R</b><code>0.10</code><code>0.16</code><code>0.11</code></div><p class="small-note">上方是归一化浮点数示意；我们的最终 PCM16 文件保存的是 16 位整数。</p><p><strong>人声和乐器没有不同的音频文件语法。</strong>区别在于波形内容、音高与频谱随时间的变化，以及它在作品中的角色。混音 WAV 的左右声道中都可以同时有人声和乐器；左声道并不等于人声。</p><p>分轨文件把角色在制作时保留下来。我们的 <code>vocals.wav</code> 汇总处理后的人声，<code>accompaniment.wav</code> 汇总伴奏。只有最终混音时，需要另用源分离方法估计分轨，不能通过读取 WAV 头直接拿到。</p></div>
+<div class="calculator"><p class="eyebrow">TRY THE FORMAT</p><h3>这段音频有多少数据？</h3><label for="duration">时长 <output id="duration-label">60 秒</output></label><input id="duration" type="range" min="10" max="240" value="60" step="1"><div class="select-grid"><label>采样率<select id="rate"><option value="24000">24 kHz</option><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option></select></label><label>位深<select id="depth"><option value="16">16 bit</option><option value="24">24 bit</option><option value="32">32 bit</option></select></label><label>声道<select id="channels"><option value="1">单声道</option><option value="2" selected>双声道</option></select></label></div><div class="size-readout"><strong id="size">10.58</strong><span>MB / 未压缩采样数据</span></div><p id="sample-count"></p><p id="format-status" class="format-status" role="status"></p><p class="small-note">容量 = 秒数 × 采样率 × 声道数 × 位深 ÷ 8。使用十进制 MB，不含 WAV 文件头；只检查这四项格式，不代表工程验收通过。</p></div></div>
+<div class="concepts"><article><span>44.1 kHz</span><h3>每秒采样 44,100 次</h3><p>采样率描述时间上的采样密度，不是歌曲 BPM，也不是歌手的音高。60 秒双声道音频有 2,646,000 个采样帧，每帧包含左右两个采样值。</p></article><article><span>PCM16</span><h3>每个采样用 16 位表示</h3><p>WAV 是容器，PCM 是采样的编码方式。固定输出格式方便统一解码与比较；它本身不能修复发音含糊、爆音、过重混响或糟糕编曲。</p></article><article><span>24 → 44.1 kHz</span><h3>转换格式，不会补回细节</h3><p>V2.1 的 SoulX 原始人声是 24 kHz、单声道。原始文件留在 assets；代码重采样、安排声像并处理为最终分轨。升采样不会恢复原来不存在的高频信息。</p></article></div>
+<div class="mix-note"><b>两条分轨相加，一定等于 song.wav 吗？</b><p>简单线性混音可以如此。若整曲还经过压缩器、限制器等非线性母带处理，分别处理再相加通常不等于先相加再处理。当前协议要求说明混音路由，不要求两条最终分轨直接相加与混音逐样本一致；重建脚本必须复现原来的处理链。</p></div>
+</section>
+<section id="compare" class="section">
+<div class="section-heading"><div><p class="eyebrow">03 / BENCHMARK × STUDIO</p><h2>与一首现实歌曲，有什么不同？</h2></div><p>现实制作没有一份统一适用于所有人的目录标准。下面对照常见制作与交接场景。</p></div>
+<div class="table-wrap"><table><caption class="sr-only">Code2Music 协议与真实歌曲制作的对照</caption><thead><tr><th>维度</th><th>Code2Music 当前协议</th><th>真实音乐制作 / 发行</th><th>为什么有这个差异</th></tr></thead><tbody>
+<tr><th>成品音频</th><td>WAV · 44.1 kHz · 双声道 · PCM16</td><td>制作、母带、发行和试听可能使用不同格式与参数；如 WAV、FLAC、AAC、MP3。</td><td>固定格式减少评测处理分支；试听站的 MP3 是派生副本，评分使用原始 WAV。</td></tr>
+<tr><th>长度与结构</th><td>≤70 秒；一段主歌后接一段副歌，可加短前尾奏。</td><td>可以有多段主歌、副歌重复、桥段、间奏、长尾奏，长度由创作与用途决定。</td><td>这是受控的短篇歌曲任务，覆盖完整歌曲的一部分创作能力。</td></tr>
+<tr><th>分轨层级</th><td>仅要求人声总轨 + 伴奏总轨，两条都与成品对齐。</td><td>可交付主唱、和声、鼓、贝斯、吉他、键盘、效果等轨道或分组 stems。</td><td>两条分轨足够做基础诊断，但不足以精细定位每个乐器的制作问题。</td></tr>
+<tr><th>歌词与结构</th><td>独立 TXT / JSON；歌词到句级起止时间，结构连续覆盖全曲。</td><td>歌词文档、同步歌词、乐谱、DAW 标记等按协作与发行需要准备。</td><td>把内容变成评测程序可读取的参考；声明有副歌不证明听感上像副歌。</td></tr>
+<tr><th>工程文件</th><td>文本源码 + <code>rebuild.sh</code> + 固定素材。</td><td>常用 DAW 工程，保存轨道、MIDI、剪辑、插件设置、自动化与引用素材。</td><td>我们评测 coding agent，代码承担工程的组织与渲染职责。</td></tr>
+<tr><th>原始素材</th><td>神经服务原始输出 + 回执 + 哈希；当前限制服务和素材类型。</td><td>可含真人录音、采样、软硬件乐器及多次录音 take，并按实际授权使用。</td><td>限制外部素材并追踪工具来源，是实验边界，不是音乐制作的普遍规则。</td></tr>
+<tr><th>可复现程度</th><td>离线重建音频 PCM 完全一致；五份文本 / JSON 字节一致。</td><td>通常要求工程可打开、素材齐全、能正确渲染；具体交接未必要求逐字节一致。</td><td>严格确定性便于自动验收，也额外考验打包与工程实现。</td></tr>
+<tr><th>发行信息</th><td>当前核心协议不要求封面、ISRC、版权份额、完整制作人员或发行元数据。</td><td>商业发行通常还需要与平台及权利管理相关的元数据和美术资产。</td><td>当前目标是创作、生成与可复现性，不覆盖完整商业发行流程。</td></tr>
+</tbody></table></div>
+<p class="source-note">现实制作参考：Ableton 的<a href="https://help.ableton.com/hc/en-us/articles/360000843404-Importing-and-exporting-stems" target="_blank" rel="noopener">分轨导出指南</a>说明对齐全曲起止时间、统一采样率及导出位深；<a href="https://help.ableton.com/hc/en-us/articles/209775645-Collect-All-and-Save" target="_blank" rel="noopener">工程素材归集指南</a>说明跨机器交接时收集引用文件。这是具体 DAW 的实践，不是所有音乐的强制标准。</p>
+</section>
+<section id="checks" class="section">
+<div class="section-heading"><div><p class="eyebrow">04 / READ THE RESULTS</p><h2>能播放、能交付、能重建，分别意味着什么？</h2></div></div>
+<div class="check-layout"><div><p>一首能播放的歌，仍可能漏交源码或素材。当前工程 Verifier 先做交付检查，全部通过后才执行离线重建。听感评估另行进行，不能由文件状态代替。</p><fieldset><legend>切换一个教学案例</legend><label><input type="radio" name="scenario" value="pass" checked> 交付完整，重建与原件一致</label><label><input type="radio" name="scenario" value="missing"> 有歌曲，但素材未写入 manifest</label><label><input type="radio" name="scenario" value="different"> 文件齐全，但重建音频不同</label></fieldset></div><div class="verifier-demo" aria-live="polite"><div class="demo-caption">示意验收流程 · 非真实歌曲成绩</div><div class="check-line"><span>01</span><b>交付文件检查</b><strong id="delivery-state"></strong></div><div class="flow-connector">↓</div><div class="check-line"><span>02</span><b>离线代码重建</b><strong id="rebuild-state"></strong></div><p id="scenario-explanation"></p><div class="quality-line"><b>音乐听感</b><span>仍需独立评估</span></div></div></div>
+<div class="boundary-grid"><article><h3>机器明确检查什么</h3><p>音频编码、长度、有效信号、分轨对齐、JSON 基本字段、时间合法性、素材与回执哈希、工具记录、源码范围，以及离线重建一致性。</p></article><article><h3>声明不能替代什么</h3><p>写了两段结构不代表实际音乐有发展；填写歌词时间不代表实际唱对；文件放在 vocals 路径下不证明里面只有人声。ASR、感知模型和人工听评补充这些判断。</p></article><article><h3>当前协议还缺什么</h3><p>没有统一的全曲 MIDI / 和弦 / 节拍网格；SoulX 输入只覆盖人声乐谱。没有完整的 DAW 工程标准或强制多乐器分轨。部分 manifest 字段仅做基本存在性检查，并非完整 JSON Schema。</p></article></div>
+<details class="rebuild-detail"><summary>重建到底重做了什么？神经模型需要再跑一次吗？</summary><p>不需要。Agent 首次创作时调用 SoulX / TTS，把原始返回音频和回执保存到 assets。独立 Verifier 提供只读素材和源码，让 rebuild.sh 在无网络、无模型凭证的环境中，重新执行音符调度、乐器合成、剪辑、处理与混音。</p><pre><code>创作阶段：原创歌词 + 音符 → SoulX → 保存原始人声素材
+重建阶段：保存的素材 + 固定源码 → 分轨 + 混音 + 元数据
+比对规则：3 个 WAV 的格式、帧数与 PCM 一致
+          lyrics.txt / lyrics.json / structure.json /
+          manifest.json / tool_usage.json 字节一致</code></pre><p>重建上限 1200 秒，包含在独立 Verifier 阶段。通过它说明这次提交可以由源码和素材确定性复现，不证明歌词原创、咬字清楚或音乐好听。</p></details>
+</section>
+<section class="closing"><p class="eyebrow">WHAT WE ARE MEASURING</p><h2>一份作品，两个评价维度。</h2><p><strong>音乐：</strong>是否唱得清楚、旋律动听、编曲合理、符合创作 brief。<br><strong>工程：</strong>是否交付完整、素材可追踪、代码可以离线复现。</p><a class="primary" href="../neural-tool-v2/">带着这些区别，回到试听页 <span>↗</span></a></section>
+</main>
+<footer><span>Code2Music · Song Format Guide</span><span>协议说明：V2.1 · 2026-11-30 · 教学示例不计入实验</span></footer>
+<noscript><p>页面正文可直接阅读。文件详情切换与容量计算器需要 JavaScript；最终交付包括 song.wav、两条 stems、歌词 TXT/JSON、structure.json、manifest.json、tool_usage.json、source 与使用时的原始 assets。</p></noscript>
+</body>
+</html>

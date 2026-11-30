@@ -1,0 +1,56 @@
+{
+  "protocol_version": "code2music-free-stems-aesthetics-v0.3",
+  "artifact_sha256": null,
+  "blind_item_id": null,
+  "reviewer_id": null,
+  "kind": "song",
+  "language": null,
+  "scores": {
+    "hook_identity": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    },
+    "groove_phrasing": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    },
+    "arrangement_development": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    },
+    "performance_expression": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    },
+    "production_listenability": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    },
+    "style_expression_fit": {
+      "score": null,
+      "reason": "",
+      "evidence": []
+    }
+  },
+  "overall_listening": {
+    "score": null,
+    "reason": ""
+  },
+  "intelligibility_blind": {
+    "score": null,
+    "reason": ""
+  },
+  "lyrics_quality": {
+    "score": null,
+    "reason": ""
+  },
+  "brief_checks": [],
+  "pair_preference": null,
+  "automated_scores_revealed": false,
+  "strict_success": null
+}

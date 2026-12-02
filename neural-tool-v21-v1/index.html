@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Code2Music V1 与 V2.1 重跑：10 对中英歌曲试听、歌词、人工听评与自动评分。">
+  <title>Code2Music · V1 / V2.1 重跑听评</title>
+  <link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body class="scores-hidden">
+  <header class="top"><a class="brand" href="../">♫ Code2Music <span class="lab">BENCHMARK</span></a><a class="export" href="../">Raw / Neural</a><a class="export" href="../neural-tool-v21/">V2 / V2.1</a><a class="export" href="../song-format/">歌曲格式与审美标准</a><a class="export" href="results.json" download>下载自动评分 JSON</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow">V2.1 RETRY · LISTEN & REVIEW</p>
+      <h1>先听，再比较。<br><span class="raw-text">Neural-tool V1</span> 与 <span class="neural-text">V2.1</span></h1>
+      <p class="lede">5 类歌曲 × 中英双语，共 10 道题、9 对完整试听。V1 英文《最后一班地铁》未提交歌曲，保留占位。右侧为 12 月 1 日完成的 V2.1 全量重跑：移除 DiffSinger，保留 SoulX。10 首均正常结束并完成自动评分。</p>
+      <div class="protocol"><span>Sonnet 5.5 / Claude Code</span><span>xhigh · 单条上限 3 h</span><span>每题每设置 1 次</span><span>歌曲 ≤70 s</span></div>
+    </section>
+    <section id="summary" class="summary" aria-label="实验进度"></section>
+    <section class="method"><details><summary>实验与评分说明 <span>V2.1 重跑结果</span></summary><div class="method-body">
+      <p>左侧为历史 V1，右侧为 V2.1 重跑。V1 提供 TTS、DiffSinger、ASR、对齐、音高检测和模型查询；V2.1 用 SoulX 替代 DiffSinger，并增加 SingMOS 与音频缺陷检测反馈。重跑沿用原 V2.1 任务、Agent 配置、3 小时上限与验收规则；不是首次 V2.1 中大量 API 超时的那批作品。</p>
+      <p>本轮 V2.1：10/10 首歌曲、8/10 交付通过、7/10 离线重建通过、0 超时。凌晨便利店 zh 与迟到的信 en 缺少交付资产或源代码；最后一班地铁 zh 的重建脚本写入只读目录失败。工程验收失败不代表音频不可试听，也不等于音质 0 分。</p>
+      <p>SongEval 五维分数由 1–5 映射至 0–4。中文 CER / 英文 WER 越低越好，衡量 ASR 与提交歌词的一致性，不等同于人耳听清比例。歌词参考有问题的主分数保留“—”，仍需人工核对。</p>
+      <p>试听为高码率 MP3 副本；自动评分基于原始 WAV，哈希保存在评分 JSON。V1 是历史结果，每格只有一次创作，工具和服务版本跨轮次变化，不能把提升归因于单一工具。五维音乐评分仅比较同题的 9 对完整作品；有效 ASR 可辨识度代理仅有 3 对，不代表全部任务。当前歌曲仍遵循原双轨协议，后续自由轨数协议未应用到本轮。</p>
+    </div></details></section>
+    <div class="review-controls"><label><input type="checkbox" id="show-scores">显示自动评分与配对分差</label><button id="export-review" type="button">下载我的听评</button><span class="review-help">建议先试听并打分，再展开自动评分。记录仅保存在当前浏览器，不会自动上传。</span></div>
+    <section class="aggregate" aria-label="配对平均分差"><div class="section-label"><h2>配对平均分差</h2><span>V2.1 − V1 · 有效配对</span></div><div id="deltas" class="delta-grid"></div></section>
+    <div class="toolbar"><div><h2>逐对试听 <span id="visible-count"></span></h2><p>可播放作品支持展开歌词和记录听评；播放一首时自动暂停其他歌曲。</p></div><div class="filters" role="group" aria-label="语言筛选"><button class="active" data-filter="all" aria-pressed="true">全部 10</button><button data-filter="zh" aria-pressed="false">中文 5</button><button data-filter="en" aria-pressed="false">英文 5</button></div></div>
+    <div id="pairs"></div><p id="empty" hidden>没有匹配的任务。</p>
+    <footer><span>Code2Music / V1 × V2.1 retry</span><span id="updated"></span></footer>
+  </main><noscript>请启用 JavaScript 加载播放器与听评表，也可下载 results.json 查看评分。</noscript>
+</body></html>

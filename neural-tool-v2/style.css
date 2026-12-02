@@ -9,3 +9,6 @@ tr.supplement td{font-size:.8125rem}
 .placeholder,.wave.empty{font-size:.875rem}
 .take-top{flex-wrap:wrap}
 @media(max-width:720px){.export{font-size:.8125rem}.lede{font-size:1rem}.tags{padding-left:0}.method summary span{font-size:.8125rem}.protocol span{font-size:.8125rem}}
+
+/* Allow the growing listening-room navigation to wrap on small screens. */
+.top{height:auto;min-height:76px;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}.top .brand,.top .export{flex-shrink:0}@media(max-width:720px){.top{justify-content:flex-start;gap:.7rem 1.1rem}.top .brand{width:100%}.top .export{font-size:.875rem}}
